@@ -1233,7 +1233,8 @@
         .cover { height: 165px; }
       }
     </style>
-  </head>
+  <style>@media print{html.dk-print body *{visibility:hidden}html.dk-print #dictanty-root{visibility:visible;position:absolute;left:0;top:0;width:100%;display:block}html.dk-print #dictanty-root *{visibility:visible}}</style>
+</head>
   <body>
     <a class="skip" href="#catalog">Перейти к материалам</a>
     <header>
@@ -1379,6 +1380,7 @@
           </select>
         </div>
         <div class="chips" id="subject-chips"></div>
+        <div id="dictanty-root" hidden></div>
         <div class="cards" id="cards" aria-live="polite"></div>
         <p class="small">
           Материалы открываются в новой вкладке. Избранное сохраняется только в
@@ -1838,6 +1840,7 @@
         render();
       }
       function render() {
+        $("dictanty-root").hidden = selected !== "Русский язык";
         const active = document.activeElement;
         const activeChip = active?.closest("#subject-chips button")?.textContent;
         const activeFavorite = active?.closest(".favorite")?.dataset.materialId;
@@ -2155,6 +2158,7 @@
           "#subject-grid",
           "#subject-chips",
           "#cards",
+          "#dictanty-root",
           "#result-count",
         ].forEach((s) => copy.querySelector(s).replaceChildren());
         copy.querySelector("#catalog-title").textContent = "Игры и уроки";
@@ -2196,8 +2200,16 @@
           "HTML подготовлен. Чтобы обновить сайт в интернете, замените опубликованный файл.",
         );
       };
+      window.atlasChoose = choose;
       render();
       manage();
+    </script>
+    <script src="./dictanty/data.js"></script>
+    <script src="./dictanty/app.js"></script>
+    <script>
+      if (location.hash === "#dictanty") {
+        atlasChoose("Русский язык", true);
+      }
     </script>
   </body>
 </html>
